@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+[ -n "${TMUX:-}" ] || { echo "not inside tmux" >&2; exit 1; }
+branch=$(git branch --show-current 2>/dev/null) || true
+[ -n "$branch" ] || { echo "not on a git branch" >&2; exit 1; }
+tmux rename-window "$branch"
