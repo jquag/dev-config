@@ -13,7 +13,7 @@ function SendAiReference(tool, prefix)
 		return
 	end
 
-	local reference = (prefix or '') .. '@' .. file_path
+	local reference = (prefix or '') .. '@' .. file_path .. ' '
 	send_to_agent(tool, reference)
 end
 
